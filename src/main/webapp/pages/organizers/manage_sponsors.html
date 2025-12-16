@@ -4,9 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Manage Sponsors | UniLink</title>
-
-    <!-- Correct CSS path -->
-    <link rel="stylesheet" href="/UniLink_Backend/assets/css/dashboard.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
 </head>
 
 <body>
@@ -15,12 +13,12 @@
     <h2>Manage Sponsors</h2>
 
     <nav>
-        <a href="/UniLink_Backend/pages/organizers/organizer_dashboard.html">Dashboard</a>
-        <a href="/UniLink_Backend/pages/organizers/manage_events.html">Manage Events</a>
-        <a href="/UniLink_Backend/pages/organizers/sponsor_requests.html">Requests</a>
-        <a href="/UniLink_Backend/pages/organizers/manage_sponsors.html">Sponsors</a>
-        <a href="/UniLink_Backend/profile.html">Profile</a>
-        <a href="/UniLink_Backend/index.html">Logout</a>
+        <a href="organizer_dashboard.html">Dashboard</a>
+        <a href="manage_events.html">Manage Events</a>
+        <a href="sponsor_requests.html">Requests</a>
+        <a href="manage_sponsors.html">Sponsors</a>
+        <a href="../../profile.html">Profile</a>
+        <a href="#" onclick="logoutUser(); return false;">Logout</a>
     </nav>
 </header>
 
@@ -28,25 +26,59 @@
 <section class="section">
     <h3>Approved Sponsors</h3>
 
-    <div class="list">
-
+    <div class="list" id="sponsorsList">
+        <!-- Sponsors will be loaded dynamically -->
         <div class="item">
-            <p>ASDFGHJK</p>
-            <button class="small-btn">View</button>
+            <p>Loading approved sponsors...</p>
         </div>
-
-        <div class="item">
-            <p>ZXCVBNM</p>
-            <button class="small-btn">View</button>
-        </div>
-
-        <div class="item">
-            <p>POIUYTRE</p>
-            <button class="small-btn">View</button>
-        </div>
-
     </div>
 </section>
 
+<script src="../../assets/js/unilink.js"></script>
+<script>
+    // Load approved sponsors on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadApprovedSponsors();
+    });
+    
+    function loadApprovedSponsors() {
+        // Fetch approved sponsors from backend
+        fetch(`${BASE_PATH}/GetApprovedSponsorsServlet`)
+            .then(response => {
+                if (!response.ok) throw new Error('Failed to fetch sponsors');
+                return response.json();
+            })
+            .then(data => {
+                const listContainer = document.getElementById('sponsorsList');
+                if (!listContainer) return;
+
+                const sponsors = data.sponsors || data || [];
+                
+                if (sponsors.length === 0) {
+                    listContainer.innerHTML = '<div class="item">No approved sponsors found</div>';
+                    return;
+                }
+
+                listContainer.innerHTML = sponsors.map(sponsor => {
+                    const requestId = sponsor.requestId || sponsor.id;
+                    return `
+                        <div class="item" data-request-id="${requestId}">
+                            <div>
+                                <p><strong>${sponsor.sponsorName || sponsor.name || 'Sponsor'}</strong></p>
+                                <p>Organization: ${sponsor.organization || 'N/A'}</p>
+                                <p>Event: ${sponsor.eventName || 'N/A'}</p>
+                                <p>Amount: ₹${sponsor.amount || sponsor.offerAmount || 0}</p>
+                            </div>
+                            <button class="small-btn" onclick="viewSponsorDetails(${requestId})">View Details</button>
+                        </div>
+                    `;
+                }).join('');
+            })
+            .catch(error => {
+                console.error('Error loading sponsors:', error);
+                document.getElementById('sponsorsList').innerHTML = '<div class="item">Error loading sponsors. Please try again.</div>';
+            });
+    }
+</script>
 </body>
 </html>

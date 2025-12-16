@@ -4,9 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Login | UniLink</title>
-
-    <!-- Tomcat-safe CSS path -->
-    <link rel="stylesheet" href="/UniLink_Backend/assets/css/auth.css" />
+    <link rel="stylesheet" href="assets/css/auth.css" />
 </head>
 <body>
 
@@ -15,8 +13,18 @@
         <h1>Welcome back</h1>
         <p>Select your role and log in to continue</p>
 
+        <!-- Error message display -->
+        <div id="errorMessage" style="display: none; background-color: #ffebee; color: #c62828; padding: 12px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #ef5350;">
+            <strong>Error:</strong> <span id="errorText">Invalid credentials. Please try again.</span>
+        </div>
+
+        <!-- Success message display -->
+        <div id="successMessage" style="display: none; background-color: #e8f5e9; color: #2e7d32; padding: 12px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #4caf50;">
+            <strong>Success:</strong> <span id="successText"></span>
+        </div>
+
         <!-- form posts to your Login servlet -->
-        <form action="Login" method="post" class="auth-form">
+        <form action="Login" method="post" class="auth-form" id="loginForm">
 
             <label for="role">Login As</label>
             <select id="role" name="role" required>
@@ -37,14 +45,27 @@
 
         <p class="helper">
             Don't have an account?
-            <a href="/UniLink_Backend/signup.html">Sign Up</a>
+            <a href="signup.html">Sign Up</a>
         </p>
     </div>
 </main>
 
-<!-- optional small script to focus the first input -->
+<script src="assets/js/unilink.js"></script>
 <script>
     document.getElementById('userId')?.focus();
+    
+    // Check for error parameter in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') === '1') {
+        document.getElementById('errorMessage').style.display = 'block';
+    }
+    if (urlParams.get('success') === '1') {
+        const userId = urlParams.get('userId');
+        if (userId) {
+            document.getElementById('successText').textContent = `Account created successfully! Your User ID is: ${userId}. Please login with this ID.`;
+            document.getElementById('successMessage').style.display = 'block';
+        }
+    }
 </script>
 </body>
 </html>

@@ -4,9 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sponsor Requests | UniLink</title>
-
-    <!-- Correct CSS path -->
-    <link rel="stylesheet" href="/UniLink_Backend/assets/css/dashboard.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
 </head>
 
 <body>
@@ -15,43 +13,53 @@
     <h2>Sponsor Requests</h2>
 
     <nav>
-        <a href="/UniLink_Backend/pages/organizers/organizer_dashboard.html">Dashboard</a>
-        <a href="/UniLink_Backend/pages/organizers/manage_events.html">Manage Events</a>
-        <a href="/UniLink_Backend/pages/organizers/sponsor_requests.html">Requests</a>
-        <a href="/UniLink_Backend/pages/organizers/manage_sponsors.html">Sponsors</a>
-        <a href="/UniLink_Backend/profile.html">Profile</a>
-        <a href="/UniLink_Backend/index.html">Logout</a>
+        <a href="organizer_dashboard.html">Dashboard</a>
+        <a href="manage_events.html">Manage Events</a>
+        <a href="sponsor_requests.html">Requests</a>
+        <a href="manage_sponsors.html">Sponsors</a>
+        <a href="../../profile.html">Profile</a>
+        <a href="#" onclick="logoutUser(); return false;">Logout</a>
     </nav>
 </header>
 
 
 <section class="section">
-    <h3>Pending Sponsor Requests</h3>
+    <h3>Sponsor Requests</h3>
+    
+    <div style="margin-bottom: 20px;">
+        <button onclick="loadSponsorRequests(); filterRequests('all')" class="small-btn">All</button>
+        <button onclick="filterRequests('pending')" class="small-btn">Pending</button>
+        <button onclick="filterRequests('approved')" class="small-btn">Approved</button>
+        <button onclick="filterRequests('rejected')" class="small-btn">Rejected</button>
+    </div>
 
-    <div class="list">
-
+    <div class="list" id="requestsList">
+        <!-- Requests will be loaded dynamically -->
         <div class="item">
-            <p><strong>QWERTY</strong> wants to sponsor <strong>Hackathon 2025</strong></p>
-            <p>Offer: ₹ 40,000</p>
-
-            <div class="btn-row">
-                <button class="small-btn approve">Approve</button>
-                <button class="small-btn reject">Reject</button>
-            </div>
+            <p>Loading requests...</p>
         </div>
-
-        <div class="item">
-            <p><strong>ASDFG</strong> wants to sponsor <strong>TechFest 2025</strong></p>
-            <p>Offer: ₹ 55,000</p>
-
-            <div class="btn-row">
-                <button class="small-btn approve">Approve</button>
-                <button class="small-btn reject">Reject</button>
-            </div>
-        </div>
-
     </div>
 </section>
 
+<script src="../../assets/js/unilink.js"></script>
+<script>
+    // Load requests on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadSponsorRequests();
+    });
+    
+    // Filter function for requests
+    function filterRequests(status) {
+        const items = document.querySelectorAll('#requestsList .item');
+        items.forEach(item => {
+            const itemStatus = item.dataset.status || 'pending';
+            if (status === 'all' || itemStatus === status) {
+                item.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+</script>
 </body>
 </html>

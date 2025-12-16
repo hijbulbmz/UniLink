@@ -4,9 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Browse Events | UniLink</title>
-
-    <!-- Correct CSS path -->
-    <link rel="stylesheet" href="/UniLink_Backend/assets/css/dashboard.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
 </head>
 
 <body>
@@ -15,36 +13,29 @@
     <h2>Browse Events</h2>
 
     <nav>
-        <a href="/UniLink_Backend/pages/sponsors/sponsor_dashboard.html">Dashboard</a>
-        <a href="/UniLink_Backend/pages/sponsors/browse_events.html">Browse Events</a>
-        <a href="/UniLink_Backend/pages/sponsors/my_sponsorships.html">My Sponsorships</a>
-        <a href="/UniLink_Backend/profile.html">Profile</a>
-        <a href="/UniLink_Backend/index.html">Logout</a>
+        <a href="sponsor_dashboard.html">Dashboard</a>
+        <a href="browse_events.html">Browse Events</a>
+        <a href="my_sponsorships.html">My Sponsorships</a>
+        <a href="../../profile.html">Profile</a>
+        <a href="#" onclick="logoutUser(); return false;">Logout</a>
     </nav>
 </header>
 
 <section class="section">
     <h3>Available Events</h3>
 
-    <div class="list">
-
-        <div class="item">
-            Hackathon 2025 - BVEC
-            <button class="small-btn">Sponsor</button>
-        </div>
-
-        <div class="item">
-            TechFest 2025 - JEC
-            <button class="small-btn">Sponsor</button>
-        </div>
-
-        <div class="item">
-            Freshers - NITS
-            <button class="small-btn">Sponsor</button>
-        </div>
-
+    <div class="list" id="eventsList">
+        <!-- Events will be loaded dynamically -->
+        <div class="item">Loading events...</div>
     </div>
 </section>
 
+<script src="../../assets/js/unilink.js"></script>
+<script>
+    // Load events on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        browseEvents();
+    });
+</script>
 </body>
 </html>

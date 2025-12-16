@@ -4,9 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Manage Events | UniLink</title>
-
-    <!-- Correct CSS path -->
-    <link rel="stylesheet" href="/UniLink_Backend/assets/css/dashboard.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
 </head>
 
 <body>
@@ -15,12 +13,12 @@
     <h2>Manage Events</h2>
 
     <nav>
-        <a href="/UniLink_Backend/pages/organizers/organizer_dashboard.html">Dashboard</a>
-        <a href="/UniLink_Backend/pages/organizers/manage_events.html">Manage Events</a>
-        <a href="/UniLink_Backend/pages/organizers/sponsor_requests.html">Requests</a>
-        <a href="/UniLink_Backend/pages/organizers/manage_sponsors.html">Sponsors</a>
-        <a href="/UniLink_Backend/profile.html">Profile</a>
-        <a href="/UniLink_Backend/index.html">Logout</a>
+        <a href="organizer_dashboard.html">Dashboard</a>
+        <a href="manage_events.html">Manage Events</a>
+        <a href="sponsor_requests.html">Requests</a>
+        <a href="manage_sponsors.html">Sponsors</a>
+        <a href="../../profile.html">Profile</a>
+        <a href="#" onclick="logoutUser(); return false;">Logout</a>
     </nav>
 </header>
 
@@ -28,10 +26,9 @@
 <section class="section">
     <h3>Your Events</h3>
 
-    <div class="list">
-        <div class="item">Hackathon 2025 - BVEC</div>
-        <div class="item">TechFest - JEC</div>
-        <div class="item">Resplendor 2026 - BVEC</div>
+    <div class="list" id="eventsList">
+        <!-- Events will be loaded dynamically -->
+        <div class="item">Loading events...</div>
     </div>
 </section>
 
@@ -63,5 +60,25 @@
     </form>
 </section>
 
+<script src="../../assets/js/unilink.js"></script>
+<script>
+    // Load events on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load events list
+        fetch(`${BASE_PATH}/GetMyEventsServlet`)
+            .then(r => {
+                if (!r.ok) throw new Error('Failed to fetch events');
+                return r.json();
+            })
+            .then(data => {
+                const events = data.events || data || [];
+                renderEventsList(events);
+            })
+            .catch(err => {
+                console.error('Error loading events:', err);
+                document.getElementById('eventsList').innerHTML = '<div class="item">Error loading events. Please try again.</div>';
+            });
+    });
+</script>
 </body>
 </html>

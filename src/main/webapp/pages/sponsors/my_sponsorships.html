@@ -4,9 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Sponsorships | UniLink</title>
-
-    <!-- Correct CSS path -->
-    <link rel="stylesheet" href="/UniLink_Backend/assets/css/dashboard.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
 </head>
 
 <body>
@@ -15,11 +13,11 @@
     <h2>My Sponsorships</h2>
 
     <nav>
-        <a href="/UniLink_Backend/pages/sponsors/sponsor_dashboard.html">Dashboard</a>
-        <a href="/UniLink_Backend/pages/sponsors/browse_events.html">Browse Events</a>
-        <a href="/UniLink_Backend/pages/sponsors/my_sponsorships.html">My Sponsorships</a>
-        <a href="/UniLink_Backend/profile.html">Profile</a>
-        <a href="/UniLink_Backend/index.html">Logout</a>
+        <a href="sponsor_dashboard.html">Dashboard</a>
+        <a href="browse_events.html">Browse Events</a>
+        <a href="my_sponsorships.html">My Sponsorships</a>
+        <a href="../../profile.html">Profile</a>
+        <a href="#" onclick="logoutUser(); return false;">Logout</a>
     </nav>
 </header>
 
@@ -27,30 +25,25 @@
 <section class="section">
     <h3>Active & Past Sponsorships</h3>
 
-    <div class="list">
+    <div style="margin-bottom: 20px;">
+        <button onclick="filterSponsorships('all')" class="small-btn">All</button>
+        <button onclick="filterSponsorships('pending')" class="small-btn">Pending</button>
+        <button onclick="filterSponsorships('approved')" class="small-btn">Approved</button>
+        <button onclick="filterSponsorships('completed')" class="small-btn">Completed</button>
+    </div>
 
-        <div class="item">
-            <p>Resplendor 2025</p>
-            <p>Status: Pending</p>
-        </div>
-
-        <div class="item">
-            <p>TechFest 2025</p>
-            <p>Status: Active</p>
-        </div>
-
-        <div class="item">
-            <p>Hackathon Winter 2024</p>
-            <p>Status: Approved</p>
-        </div>
-
-        <div class="item">
-            <p>BVEC Fest 2024</p>
-            <p>Status: Completed</p>
-        </div>
-
+    <div class="list" id="sponsorshipsList">
+        <!-- Sponsorships will be loaded dynamically -->
+        <div class="item">Loading sponsorships...</div>
     </div>
 </section>
 
+<script src="../../assets/js/unilink.js"></script>
+<script>
+    // Load sponsorships on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadMySponsorships();
+    });
+</script>
 </body>
 </html>

@@ -4,9 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Sign Up | UniLink</title>
-
-    <!-- Correct Tomcat CSS path -->
-    <link rel="stylesheet" href="/UniLink_Backend/assets/css/auth.css" />
+    <link rel="stylesheet" href="assets/css/auth.css" />
 </head>
 
 <body>
@@ -16,7 +14,17 @@
         <h1>Create an Account</h1>
         <p>Join UniLink as Organizer or Sponsor</p>
 
-        <form action="Signup" method="post" class="auth-form">
+        <!-- Error message display -->
+        <div id="errorMessage" style="display: none; background-color: #ffebee; color: #c62828; padding: 12px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #ef5350;">
+            <strong>Error:</strong> <span id="errorText">Signup failed. Please try again.</span>
+        </div>
+
+        <!-- Success message display -->
+        <div id="successMessage" style="display: none; background-color: #e8f5e9; color: #2e7d32; padding: 12px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #4caf50;">
+            <strong>Success:</strong> <span id="successText"></span>
+        </div>
+
+        <form action="Signup" method="post" class="auth-form" id="signupForm">
 
             <label for="role">Sign Up As</label>
             <select id="role" name="role" required>
@@ -43,10 +51,29 @@
 
         <p class="helper">
             Already have an account?
-            <a href="/UniLink_Backend/login.html">Login</a>
+            <a href="login.html">Login</a>
         </p>
     </div>
 </main>
 
+<script src="assets/js/unilink.js"></script>
+<script>
+    // Check for error/success parameters in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') === '1') {
+        document.getElementById('errorText').textContent = 'Signup failed. Please try again.';
+        document.getElementById('errorMessage').style.display = 'block';
+    }
+    if (urlParams.get('error') === 'limit') {
+        document.getElementById('errorText').textContent = 'User limit reached for this role. Please contact administrator.';
+        document.getElementById('errorMessage').style.display = 'block';
+    }
+    
+    // Pre-select role from URL
+    const role = urlParams.get('role');
+    if (role) {
+        document.getElementById('role').value = role;
+    }
+</script>
 </body>
 </html>
