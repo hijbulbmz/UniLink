@@ -1,0 +1,89 @@
+body {
+  margin: 0;
+  font-family:'Times New Roman', Times, serif;
+  background: #ffffff;
+  color: #000000;
+}
+
+header {
+  background: #004aad;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 15px;
+}
+
+.section {
+  padding: 25px 30px;
+}
+
+.grid {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.box {
+  background: white;
+  border: 1px solid black;
+  padding: 20px;
+  width: 200px;
+  border-radius: 6px;
+}
+
+.list {
+  border: 1px solid black;
+  border-radius: 5px;
+  background: #ffffff;
+}
+
+.item {
+  padding: 15px 15px;
+  border: 1px solid black;
+  border-radius: 5px;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form input,
+.form select,
+.form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.form button,
+.small-btn,
+.btn-row button {
+  background: #004aad;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.btn-row {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}

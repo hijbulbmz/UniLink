@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>My Profile | UniLink</title>
+
+    <!-- Correct CSS path -->
+    <link rel="stylesheet" href="/UniLink_Backend/assets/css/dashboard.css" />
+</head>
+
+<body>
+
+<header>
+    <h2>My Profile</h2>
+
+    <nav>
+        <a href="/UniLink_Backend/index.html">Home</a>
+        <a href="/UniLink_Backend/login.html">Logout</a>
+    </nav>
+</header>
+
+<section class="section">
+    <h3>Update Profile</h3>
+
+    <form class="form" method="post" action="#">
+
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Your Email" required>
+
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" placeholder="Phone Number" required>
+
+        <label for="role">Role</label>
+        <select id="role">
+            <option value="organizer">Organizer</option>
+            <option value="sponsor">Sponsor</option>
+        </select>
+
+        <label for="password">Change Password</label>
+        <input type="password" id="password" placeholder="New Password">
+
+        <button type="submit">Save Changes</button>
+    </form>
+</section>
+
+</body>
+</html>

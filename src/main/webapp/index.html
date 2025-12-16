@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unilink</title>
+    <link rel="stylesheet" href="/UniLink_Backend/assets/css/style.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">
+        <img src="/UniLink_Backend/assets/media/img.png" height="40px">
+    </div>
+
+    <nav>
+        <a href="/UniLink_Backend/index.html">Home</a>
+        <a href="/UniLink_Backend/index.html#about">About</a>
+        <a href="/UniLink_Backend/index.html#highlights">Highlights</a>
+        <a href="/UniLink_Backend/index.html#stats">Stats</a>
+        <a href="/UniLink_Backend/index.html#contact">Contact</a>
+    </nav>
+
+    <div class="auth-buttons">
+        <button><a href="/UniLink_Backend/login.html">Login</a></button>
+        <button><a href="/UniLink_Backend/signup.html">Sign Up</a></button>
+    </div>
+</header>
+
+<!-- Search bar -->
+<section id="search">
+    <div class="search-bar">
+        <input type="text" placeholder="Search events, cities, colleges...">
+        <button>Search</button>
+    </div>
+</section>
+
+<!-- Upcoming Events -->
+<section class="upcoming">
+    <h2>Upcoming Events</h2>
+
+    <div class="slider">
+        <div class="slides">
+
+            <div class="slide">
+                <img src="/UniLink_Backend/assets/media/img.png">
+                <p>Resplandor 2026</p>
+            </div>
+
+            <div class="slide">
+                <img src="/UniLink_Backend/assets/media/img.png">
+                <p>Techflare</p>
+            </div>
+
+            <div class="slide">
+                <img src="/UniLink_Backend/assets/media/img.png">
+                <p>TechFest - NIT Silchar</p>
+            </div>
+
+            <div class="slide">
+                <img src="/UniLink_Backend/assets/media/img.png">
+                <p>Hackathon December</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="about">
+    <h2>About Unilink</h2>
+    <p>
+        Unilink bridges the gap between college event organizers and sponsors.
+        Our mission is to simplify sponsorship, encourage collaboration, and empower students
+        to host impactful events.
+    </p>
+</section>
+
+<!-- Highlights -->
+<section id="highlights" class="highlights">
+    <h2>Why Choose Unilink?</h2>
+
+    <div class="highlight-cards">
+
+        <div class="highlight">
+            <h3>For Sponsors</h3>
+            <p>Discover campus events that align with your brand.</p>
+        </div>
+
+        <div class="highlight">
+            <h3>For Organizers</h3>
+            <p>Post events and secure funding easily.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Stats -->
+<section id="stats" class="stats">
+    <h2>Our Achievements</h2>
+
+    <div class="stats-container">
+        <div class="stat"><h4>10+</h4><p>Events Sponsored</p></div>
+        <div class="stat"><h4>20+</h4><p>Active Sponsors</p></div>
+        <div class="stat"><h4>30+</h4><p>Colleges Connected</p></div>
+        <div class="stat"><h4>40+</h4><p>Successful Campaigns</p></div>
+    </div>
+</section>
+
+<!-- Sponsors -->
+<section class="sponsors">
+    <h2>Featured Sponsors</h2>
+
+    <div class="sponsor-logos">
+        <img src="/UniLink_Backend/assets/media/img.png">
+        <img src="/UniLink_Backend/assets/media/img.png">
+        <img src="/UniLink_Backend/assets/media/img.png">
+        <img src="/UniLink_Backend/assets/media/img.png">
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+    <h3>Contact Us</h3>
+    <p>Email: support@unilink.com</p>
+    <p>Phone: +91 1234567890</p>
+    <p>Location: Assam, India</p>
+</footer>
+
+<script>
+    const slides = document.querySelector('.slides');
+    let index = 0;
+
+    setInterval(() => {
+      index = (index + 1) % 4;
+      slides.style.transform = `translateX(${-index * 100}%)`;
+    }, 3000);
+</script>
+
+</body>
+</html>

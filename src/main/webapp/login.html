@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login | UniLink</title>
+
+    <!-- Tomcat-safe CSS path -->
+    <link rel="stylesheet" href="/UniLink_Backend/assets/css/auth.css" />
+</head>
+<body>
+
+<main class="auth-container">
+    <div class="auth-card">
+        <h1>Welcome back</h1>
+        <p>Select your role and log in to continue</p>
+
+        <!-- form posts to your Login servlet -->
+        <form action="Login" method="post" class="auth-form">
+
+            <label for="role">Login As</label>
+            <select id="role" name="role" required>
+                <option value="">-- Select Role --</option>
+                <option value="organizer">Organizer</option>
+                <option value="sponsor">Sponsor</option>
+            </select>
+
+            <label for="userId">User Id</label>
+            <input type="text" id="userId" name="userId" placeholder="Enter your User Id" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+            <button type="submit" class="primary-btn">Login</button>
+
+        </form>
+
+        <p class="helper">
+            Don't have an account?
+            <a href="/UniLink_Backend/signup.html">Sign Up</a>
+        </p>
+    </div>
+</main>
+
+<!-- optional small script to focus the first input -->
+<script>
+    document.getElementById('userId')?.focus();
+</script>
+</body>
+</html>

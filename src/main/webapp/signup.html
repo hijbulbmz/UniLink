@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sign Up | UniLink</title>
+
+    <!-- Correct Tomcat CSS path -->
+    <link rel="stylesheet" href="/UniLink_Backend/assets/css/auth.css" />
+</head>
+
+<body>
+
+<main class="auth-container">
+    <div class="auth-card">
+        <h1>Create an Account</h1>
+        <p>Join UniLink as Organizer or Sponsor</p>
+
+        <form action="Signup" method="post" class="auth-form">
+
+            <label for="role">Sign Up As</label>
+            <select id="role" name="role" required>
+                <option value="">-- Select Role --</option>
+                <option value="organizer">Organizer</option>
+                <option value="sponsor">Sponsor</option>
+            </select>
+
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Min 6 characters" required>
+
+            <label for="organization">Organization</label>
+            <input type="text" id="organization" name="organization" placeholder="Company/College Name" required>
+
+            <button type="submit" class="primary-btn">Create Account</button>
+
+        </form>
+
+        <p class="helper">
+            Already have an account?
+            <a href="/UniLink_Backend/login.html">Login</a>
+        </p>
+    </div>
+</main>
+
+</body>
+</html>
