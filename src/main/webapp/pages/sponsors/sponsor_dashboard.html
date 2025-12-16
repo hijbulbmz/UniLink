@@ -4,9 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sponsor Dashboard | UniLink</title>
-
-    <!-- Correct CSS path -->
-    <link rel="stylesheet" href="/UniLink_Backend/assets/css/dashboard.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
 </head>
 
 <body>
@@ -15,11 +13,11 @@
     <h2>Sponsor Dashboard</h2>
 
     <nav>
-        <a href="/UniLink_Backend/pages/sponsors/sponsor_dashboard.html">Dashboard</a>
-        <a href="/UniLink_Backend/pages/sponsors/browse_events.html">Browse Events</a>
-        <a href="/UniLink_Backend/pages/sponsors/my_sponsorships.html">My Sponsorships</a>
-        <a href="/UniLink_Backend/profile.html">Profile</a>
-        <a href="/UniLink_Backend/index.html">Logout</a>
+        <a href="sponsor_dashboard.html">Dashboard</a>
+        <a href="browse_events.html">Browse Events</a>
+        <a href="my_sponsorships.html">My Sponsorships</a>
+        <a href="../../profile.html">Profile</a>
+        <a href="#" onclick="logoutUser(); return false;">Logout</a>
     </nav>
 </header>
 
@@ -31,17 +29,17 @@
 
         <div class="box">
             <h4>Total Sponsored</h4>
-            <p>5</p>
+            <p id="totalSponsored">0</p>
         </div>
 
         <div class="box">
             <h4>Active Sponsorships</h4>
-            <p>2</p>
+            <p id="activeSponsorships">0</p>
         </div>
 
         <div class="box">
             <h4>Pending Offers</h4>
-            <p>2</p>
+            <p id="pendingOffers">0</p>
         </div>
 
     </div>
@@ -51,12 +49,11 @@
 <section class="section">
     <h3>Recommended Events</h3>
 
-    <div class="list">
-        <div class="item">Resplendor - BVEC</div>
-        <div class="item">Hackathon - NITS</div>
-        <div class="item">Techflare - BVEC</div>
+    <div class="list" id="recommendedEvents">
+        <div class="item">Loading events...</div>
     </div>
 </section>
 
+<script src="../../assets/js/unilink.js"></script>
 </body>
 </html>

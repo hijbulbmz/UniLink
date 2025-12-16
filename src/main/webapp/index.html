@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unilink</title>
-    <link rel="stylesheet" href="/UniLink_Backend/assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
@@ -12,59 +12,42 @@
 <!-- Header -->
 <header>
     <div class="logo">
-        <img src="/UniLink_Backend/assets/media/img.png" height="40px">
+        <img src="assets/media/img.png" height="40px">
     </div>
 
     <nav>
-        <a href="/UniLink_Backend/index.html">Home</a>
-        <a href="/UniLink_Backend/index.html#about">About</a>
-        <a href="/UniLink_Backend/index.html#highlights">Highlights</a>
-        <a href="/UniLink_Backend/index.html#stats">Stats</a>
-        <a href="/UniLink_Backend/index.html#contact">Contact</a>
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#highlights">Highlights</a>
+        <a href="index.html#stats">Stats</a>
+        <a href="index.html#contact">Contact</a>
     </nav>
 
     <div class="auth-buttons">
-        <button><a href="/UniLink_Backend/login.html">Login</a></button>
-        <button><a href="/UniLink_Backend/signup.html">Sign Up</a></button>
+        <button><a href="login.html">Login</a></button>
+        <button><a href="signup.html">Sign Up</a></button>
     </div>
 </header>
 
 <!-- Search bar -->
 <section id="search">
     <div class="search-bar">
-        <input type="text" placeholder="Search events, cities, colleges...">
-        <button>Search</button>
+        <input type="text" id="searchInput" placeholder="Search events, cities, colleges...">
+        <button id="searchButton" onclick="performSearch()">Search</button>
     </div>
 </section>
 
 <!-- Upcoming Events -->
 <section class="upcoming">
     <h2>Upcoming Events</h2>
+    <div id="searchResults" style="margin-bottom: 20px; color: #666; font-size: 14px;"></div>
 
     <div class="slider">
-        <div class="slides">
-
-            <div class="slide">
-                <img src="/UniLink_Backend/assets/media/img.png">
-                <p>Resplandor 2026</p>
-            </div>
-
-            <div class="slide">
-                <img src="/UniLink_Backend/assets/media/img.png">
-                <p>Techflare</p>
-            </div>
-
-            <div class="slide">
-                <img src="/UniLink_Backend/assets/media/img.png">
-                <p>TechFest - NIT Silchar</p>
-            </div>
-
-            <div class="slide">
-                <img src="/UniLink_Backend/assets/media/img.png">
-                <p>Hackathon December</p>
-            </div>
-
+        <button onclick="slidePrev()" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); z-index: 10; padding: 10px; cursor: pointer;">‹</button>
+        <div class="slides" id="eventsContainer">
+            <!-- Events will be loaded dynamically -->
         </div>
+        <button onclick="slideNext()" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 10; padding: 10px; cursor: pointer;">›</button>
     </div>
 </section>
 
@@ -87,11 +70,13 @@
         <div class="highlight">
             <h3>For Sponsors</h3>
             <p>Discover campus events that align with your brand.</p>
+            <button onclick="navigateToSignup('sponsor')" style="margin-top: 10px; padding: 8px 16px; cursor: pointer;">Sign Up as Sponsor</button>
         </div>
 
         <div class="highlight">
             <h3>For Organizers</h3>
             <p>Post events and secure funding easily.</p>
+            <button onclick="navigateToSignup('organizer')" style="margin-top: 10px; padding: 8px 16px; cursor: pointer;">Sign Up as Organizer</button>
         </div>
 
     </div>
@@ -114,10 +99,10 @@
     <h2>Featured Sponsors</h2>
 
     <div class="sponsor-logos">
-        <img src="/UniLink_Backend/assets/media/img.png">
-        <img src="/UniLink_Backend/assets/media/img.png">
-        <img src="/UniLink_Backend/assets/media/img.png">
-        <img src="/UniLink_Backend/assets/media/img.png">
+        <img src="assets/media/img.png">
+        <img src="assets/media/img.png">
+        <img src="assets/media/img.png">
+        <img src="assets/media/img.png">
     </div>
 </section>
 
@@ -129,15 +114,6 @@
     <p>Location: Assam, India</p>
 </footer>
 
-<script>
-    const slides = document.querySelector('.slides');
-    let index = 0;
-
-    setInterval(() => {
-      index = (index + 1) % 4;
-      slides.style.transform = `translateX(${-index * 100}%)`;
-    }, 3000);
-</script>
-
+<script src="assets/js/unilink.js"></script>
 </body>
 </html>

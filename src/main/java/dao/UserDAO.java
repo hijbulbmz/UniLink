@@ -97,4 +97,35 @@ public class UserDAO {
 
         return user;
     }
+
+    // -----------------------------
+    // GET USER BY ID
+    // -----------------------------
+    public User getUserById(String userId) {
+        String sql = "SELECT * FROM users WHERE id = ?";
+        User user = null;
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                user = new User();
+                user.setId(rs.getString("id"));
+                user.setRole(rs.getString("role"));
+                user.setName(rs.getString("name"));
+                user.setEmail(rs.getString("email"));
+                user.setPassword(rs.getString("password"));
+                user.setOrganization(rs.getString("organization"));
+                user.setPhone(rs.getString("phone"));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return user;
+    }
 }

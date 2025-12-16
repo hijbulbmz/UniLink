@@ -4,9 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>My Profile | UniLink</title>
-
-    <!-- Correct CSS path -->
-    <link rel="stylesheet" href="/UniLink_Backend/assets/css/dashboard.css" />
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
 </head>
 
 <body>
@@ -15,37 +13,47 @@
     <h2>My Profile</h2>
 
     <nav>
-        <a href="/UniLink_Backend/index.html">Home</a>
-        <a href="/UniLink_Backend/login.html">Logout</a>
+        <a href="index.html">Home</a>
+        <a href="#" onclick="logoutUser(); return false;">Logout</a>
     </nav>
 </header>
 
 <section class="section">
-    <h3>Update Profile</h3>
+    <h3>My Profile Details</h3>
 
-    <form class="form" method="post" action="#">
+    <div class="profile-details">
+        <div class="profile-item">
+            <label>User ID</label>
+            <div id="userId" class="profile-value">-</div>
+        </div>
 
-        <label for="name">Name</label>
-        <input type="text" id="name" placeholder="Your Name" required>
+        <div class="profile-item">
+            <label>Name</label>
+            <div id="name" class="profile-value">-</div>
+        </div>
 
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="Your Email" required>
+        <div class="profile-item">
+            <label>Email</label>
+            <div id="email" class="profile-value">-</div>
+        </div>
 
-        <label for="phone">Phone</label>
-        <input type="text" id="phone" placeholder="Phone Number" required>
+        <div class="profile-item">
+            <label>Phone</label>
+            <div id="phone" class="profile-value">-</div>
+        </div>
 
-        <label for="role">Role</label>
-        <select id="role">
-            <option value="organizer">Organizer</option>
-            <option value="sponsor">Sponsor</option>
-        </select>
+        <div class="profile-item">
+            <label>Role</label>
+            <div id="role" class="profile-value">-</div>
+        </div>
 
-        <label for="password">Change Password</label>
-        <input type="password" id="password" placeholder="New Password">
-
-        <button type="submit">Save Changes</button>
-    </form>
+        <div class="profile-item">
+            <label>Organization</label>
+            <div id="organization" class="profile-value">-</div>
+        </div>
+    </div>
 </section>
 
+<script src="assets/js/unilink.js"></script>
 </body>
 </html>

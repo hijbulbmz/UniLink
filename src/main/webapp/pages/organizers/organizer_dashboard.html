@@ -4,9 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Organizer Dashboard | UniLink</title>
-
-    <!-- Correct CSS path -->
-    <link rel="stylesheet" href="/UniLink_Backend/assets/css/dashboard.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
 </head>
 
 <body>
@@ -15,12 +13,12 @@
     <h2>Organizer Dashboard</h2>
 
     <nav>
-        <a href="/UniLink_Backend/pages/organizers/organizer_dashboard.html">Dashboard</a>
-        <a href="/UniLink_Backend/pages/organizers/manage_events.html">Manage Events</a>
-        <a href="/UniLink_Backend/pages/organizers/sponsor_requests.html">Requests</a>
-        <a href="/UniLink_Backend/pages/organizers/manage_sponsors.html">Sponsors</a>
-        <a href="/UniLink_Backend/profile.html">Profile</a>
-        <a href="/UniLink_Backend/index.html">Logout</a>
+        <a href="organizer_dashboard.html">Dashboard</a>
+        <a href="manage_events.html">Manage Events</a>
+        <a href="sponsor_requests.html">Requests</a>
+        <a href="manage_sponsors.html">Sponsors</a>
+        <a href="../../profile.html">Profile</a>
+        <a href="#" onclick="logoutUser(); return false;">Logout</a>
     </nav>
 </header>
 
@@ -32,17 +30,17 @@
 
         <div class="box">
             <h4>Total Events</h4>
-            <p>5</p>
+            <p id="totalEvents">0</p>
         </div>
 
         <div class="box">
             <h4>Pending Requests</h4>
-            <p>3</p>
+            <p id="pendingRequests">0</p>
         </div>
 
         <div class="box">
             <h4>Approved Sponsors</h4>
-            <p>8</p>
+            <p id="approvedSponsors">0</p>
         </div>
 
     </div>
@@ -52,12 +50,11 @@
 <section class="section">
     <h3>Recent Events</h3>
 
-    <div class="list">
-        <div class="item">Hackathon 2025 - BVEC</div>
-        <div class="item">TechFest - JEC</div>
-        <div class="item">Resplendor 2026 - BVEC</div>
+    <div class="list" id="recentEvents">
+        <div class="item">Loading events...</div>
     </div>
 </section>
 
+<script src="../../assets/js/unilink.js"></script>
 </body>
 </html>
